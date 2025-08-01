@@ -1,0 +1,11 @@
+{
+  "associate": [
+    {
+      "id": 1,
+      "name": "John",
+      "address": "dayum",
+      "creditlimit": 1000,
+      "status": true
+    }
+  ]
+}
