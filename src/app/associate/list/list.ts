@@ -2,11 +2,12 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { RouterModule } from '@angular/router'; // Added missing import
 import { Associate } from '../../_shared/associate';
 import { associateModel } from '../../../model/associate';
 import { Subscription } from 'rxjs';
+import { Add } from '../add/add';
 
 @Component({
   selector: 'app-list',
@@ -23,10 +24,10 @@ import { Subscription } from 'rxjs';
 export class List implements OnInit, OnDestroy {
   _list: associateModel[] = [];
   subs = new Subscription();
-  displayHeaders = ['id', 'name', 'address'];
+  displayHeaders = ['id', 'name', 'address','cl','status', 'actions'];
   datasource = new MatTableDataSource<associateModel>([]); // Initialize datasource
 
-  constructor(private service: Associate) { }
+  constructor(private service: Associate,private dialog:MatDialog) { }
 
   GetallList() {
     const _sub = this.service.Getall().subscribe({
@@ -50,4 +51,17 @@ export class List implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.subs.unsubscribe();
   }
+
+  add(){
+    this.openPopup(0);
+  }
+
+  openPopup(id: number) {
+    this.dialog.open(Add,{
+      width:'40%',
+      enterAnimationDuration: '500ms',
+      exitAnimationDuration: '500ms'
+    })
+  }
+
 }

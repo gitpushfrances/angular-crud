@@ -1,7 +1,7 @@
 export interface associateModel{
   id: number;
   name: string;
-  address: "1st Street",
-  Creditlimit: number;
+  address: string;
+  creditlimit: number;
   "status": boolean
 }
